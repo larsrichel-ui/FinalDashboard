@@ -1,21 +1,17 @@
 project:
   type: website
+  output-dir: docs
 
 website:
-  title: "FinalDashboard"
+  title: "Lars Richel"
   navbar:
     left:
       - href: index.qmd
         text: Home
-      - about.qmd
-
+      - icon: github
+        href: https://github.com/larsrichel-ui/FinalDashboard
 format:
   html:
-    theme:
-      - cosmo
-      - brand
+    theme: cosmo
     css: styles.css
-    toc: true
-
-editor: visual
-
+    text-align: center
