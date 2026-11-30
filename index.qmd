@@ -42,11 +42,9 @@ theme_custom <- function() {
 
 ## Overview & Dataset Credit
 
-This dashboard analyzes **515 menu items** across **8 major fast food restaurants** using the **OpenIntro / TidyTuesday Fast Food Nutrition dataset**. Scroll down to explore how calories, sodium, and protein efficiency compare across chains.
+This dashboard analyzes 515 menu items across 8 major fast food restaurants using the Kaggle Fast Food Nutrition dataset by Ulrik Thyge Pederson. Scroll down to explore how calories, sodium, and protein efficiency compare across chains.
 
-### 1. Calories vs. Sodium Explorer (Interactive)
-
-Hover over any point below to inspect the exact menu item, restaurant, calories, sodium, and protein content.
+### 1. Average Nutrient Scorecard Across All 8 Chains 
 
 ```{r}
 heat_df <- fastfood %>%
@@ -75,7 +73,8 @@ p_heat <- ggplot(heat_df, aes(
   theme_custom() +
   theme(axis.text.x = element_text(angle = 25, hjust = 1))
 
-ggplotly(p_heat, tooltip = "text")
+ggplotly(p_heat, tooltip = "text") %>%
+  config(displayModeBar = FALSE)
 ```
 
 **Key Takeaway:** Looking across the scorecard, McDonald's stands out with the highest average calories (640 kcal), sugar (11.1 g), and protein (40.3 g), while Sonic leads in both total fat (37.6 g) and saturated fat (11.4 g), and Arby's tops the list for average sodium (1,515 mg). On the lighter end, Chick-fil-A records the lowest averages for calories (384 kcal), total fat (16.1 g), and saturated fat (4.1 g), while Taco Bell posts the lowest average sodium (1,014 mg), sugar (3.7 g), and protein (17.4 g).
@@ -98,7 +97,7 @@ p2 <- ggplot(fastfood, aes(x = reorder(restaurant, calories, FUN = median), y = 
 p2
 ```
 
-**Key Takeaway:** **Sonic** (570 kcal median) and **Burger King** (555 kcal median) have the highest typical item calories, while **Chick-fil-A** (390 kcal median) and **Taco Bell** (420 kcal median) sit lowest—largely because Taco Bell's menu includes many single tacos and smaller à la carte items.
+**Key Takeaway:** Sonic (570 kcal median) and Burger King (555 kcal median) have the highest typical item calories, while Chick-fil-A (390 kcal median) and Taco Bell (420 kcal median) sit lowest—largely because Taco Bell's menu includes many single tacos and smaller à la carte items.
 
 ## 3. Protein Efficiency by Restaurant
 
@@ -128,4 +127,4 @@ p3 <- ggplot(summary_df, aes(x = reorder(restaurant, prot_per_100cal), y = prot_
 p3
 ```
 
-**Key Takeaway:** **Chick-fil-A** leads all 8 chains in protein density, delivering **8.2g of protein per 100 calories** (averaging 31.7g protein on just 384 calories), whereas **Taco Bell** averages 3.9g per 100 calories due to higher carb-to-protein ratios.
+**Key Takeaway:** Chick-fil-A leads all 8 chains in protein density, delivering 8.2g of protein per 100 calories (averaging 31.7g protein on just 384 calories), whereas Taco Bell averages 3.9g per 100 calories due to higher carb-to-protein ratios.
