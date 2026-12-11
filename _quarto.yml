@@ -10,6 +10,8 @@ website:
         text: Home
       - icon: github
         href: https://github.com/larsrichel-ui/FinalDashboard
+      - text: "Back to Home"
+        href: ../index.html
 format:
   html:
     theme: cosmo

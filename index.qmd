@@ -44,7 +44,7 @@ theme_custom <- function() {
 
 This dashboard analyzes 515 menu items across 8 major fast food restaurants using the Kaggle Fast Food Nutrition dataset by Ulrik Thyge Pederson. Scroll down to explore how calories, sodium, and protein efficiency compare across chains.
 
-### 1. Average Nutrient Scorecard Across All 8 Chains 
+### 1. Average Nutrient Scorecard Across All 8 Chains
 
 ```{r}
 heat_df <- fastfood %>%
@@ -99,7 +99,9 @@ p2
 
 **Key Takeaway:** Sonic (570 kcal median) and Burger King (555 kcal median) have the highest typical item calories, while Chick-fil-A (390 kcal median) and Taco Bell (420 kcal median) sit lowest—largely because Taco Bell's menu includes many single tacos and smaller à la carte items.
 
-## 3. Protein Efficiency by Restaurant
+**Comparison:** In the heat map, it shows that McDonald's has the highest average calories per item. However, in the box plot it shows that it has the 4th highest median calories. This shows that data can sometimes be skewed by outliers when using means and may not always tell the whole truth.
+
+### 3. Protein Efficiency by Resturaunt
 
 ```{r}
 summary_df <- fastfood %>%
